@@ -76,6 +76,4 @@ npm run build
 
 ## Licence
 
-Rowmend is under the [MIT licence](LICENSE). It includes [ExcelJS](https://github.com/exceljs/exceljs) and other open-source packages, listed with their licences in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
-
-Built with help from Claude, an AI assistant.
+Rowmend is under the [MIT licence](LICENSE). It includes [ExcelJS](https://github.com/exceljs/exceljs) and other open-source packages, listed with their licences in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt). Also, built with help from Claude, an AI assistant.
