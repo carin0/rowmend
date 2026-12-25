@@ -1,0 +1,15 @@
+Northwind Garden Studio - SAMPLE DATA,,,,,
+Exported 02/02/2026,,,,,
+,,,,,
+Invoice #,Date,Client,Description,Amount,Status
+INV-1001,05/01/2026,Maple & Co,Garden plan,€450.00,Paid
+INV-1002,07/01/2026,  BRIGHT KITCHENS LTD ,Planter boxes,"€1,280.50",paid
+INV-1003,12/01/2026,Oak Street Cafe,Window herbs,€96.00,Paid
+,,,,,
+INV-1004,14/01/2026,Maple & Co,Monthly care,€220.00,PAID
+INV-1005,19/01/2026,Harbour Books,Shop front plants,€312.75,Unpaid
+Invoice #,Date,Client,Description,Amount,Status
+INV-1006,22/01/2026,bright kitchens ltd,Herb wall,€840.00,Paid
+INV-1007,26/01/2026,Oak Street Café,Monthly care,€120.00,Paid
+INV-1008,30/01/2026,Lina Verhoef,Balcony plan,tbc,Unpaid
+,,,Total,"€3,319.25",
