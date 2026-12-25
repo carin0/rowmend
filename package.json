@@ -1,0 +1,21 @@
+{
+  "name": "rowmend",
+  "version": "1.0.0",
+  "description": "Turns messy Excel and CSV files into one clean report, inside the browser.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node build.js",
+    "test": "node --test test/cleaning.test.js",
+    "test:page": "node test/page.test.js",
+    "format": "prettier --write src test build.js"
+  },
+  "prettier": { "printWidth": 110, "singleQuote": true },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "exceljs": "4.4.0",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.0.0"
+  }
+}
