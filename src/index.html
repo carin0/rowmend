@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Rowmend</title>
+    <meta
+      name="claude:search"
+      content="Rowmend is a small tool that cleans up messy spreadsheets. A person drops in Excel or CSV files and gets one combined, clean report to download, with doubtful rows marked and an estimate of the time saved. It opens with made-up sample invoices, in cobalt blue, white and black. Also known as a CSV cleaner, spreadsheet merger or invoice list combiner."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Rowmend</h1>
+      <p>Drop in messy spreadsheets and get one clean report. Your files stay on this device.</p>
+    </header>
+    <main>
+      <section id="work">
+        <div id="input-side">
+          <div id="drop-area">
+            <h3>Drop your files here</h3>
+            <label class="file-button primary"
+              >Choose files<input
+                id="file-input"
+                type="file"
+                multiple
+                accept=".csv,.tsv,.txt,.xlsx,.xlsm"
+                style="position: absolute; opacity: 0; width: 1px; min-height: 1px; height: 1px" /></label
+            ><small>Excel (.xlsx) and CSV. Several at once is fine.</small>
+          </div>
+          <p id="message" role="status"></p>
+          <div>
+            <p class="soft" id="files-title"></p>
+            <ul id="files"></ul>
+          </div>
+          <div class="button-row">
+            <button id="start-empty">Start empty</button><button id="load-samples">Load the samples</button>
+          </div>
+        </div>
+        <div id="output-side">
+          <div class="figures">
+            <div><span class="big" id="record-count"></span><span class="soft">clean records</span></div>
+            <div><span class="big" id="check-count"></span><span class="soft">to check yourself</span></div>
+            <div><span class="big" id="time-saved"></span><span class="soft">saved, estimated</span></div>
+          </div>
+          <div class="button-row">
+            <button class="primary" id="download-excel">Download Excel report</button
+            ><button id="download-csv">Download CSV</button><button id="copy-table">Copy table</button>
+          </div>
+          <div>
+            <h3 id="fixes-title"></h3>
+            <div class="fixes" id="fixes" style="margin-top: 12px"></div>
+          </div>
+          <p class="soft" id="left-out"></p>
+        </div>
+      </section>
+      <section id="results">
+        <ul id="notes"></ul>
+        <div role="tablist" aria-label="Results" id="tabs"></div>
+        <div class="button-row" id="tools">
+          <input
+            id="search"
+            type="search"
+            placeholder="Search the records"
+            aria-label="Search the records"
+            style="flex: 1 1 220px; width: auto"
+          /><button id="undo">Undo</button>
+        </div>
+        <p class="soft" id="tip" style="margin-block: 10px"></p>
+        <div id="view" class="scroll" role="tabpanel"></div>
+        <div class="button-row" id="pager" style="margin-top: 12px"></div>
+      </section>
+      <section class="tinted"><div class="two-columns" id="totals"></div></section>
+      <section>
+        <div class="two-columns">
+          <div>
+            <h2>Time saved</h2>
+            <p id="time-text" style="margin-block: 12px"></p>
+            <div class="bars" id="time-bars"></div>
+            <p class="soft" style="margin-top: 12px">
+              This is an estimate from the numbers beside it, not a measurement. Time yourself once and change
+              them to match.
+            </p>
+          </div>
+          <div class="grid" id="time-settings">
+            <label
+              >Minutes to open and line up one file<input
+                id="minutes-per-file"
+                type="number"
+                min="0"
+                step="1"
+                value="6"
+            /></label>
+            <label
+              >Seconds to clean one row by hand<input
+                id="seconds-per-row"
+                type="number"
+                min="0"
+                step="5"
+                value="20"
+            /></label>
+            <label
+              >Minutes to check one marked row<input
+                id="minutes-per-check"
+                type="number"
+                min="0"
+                step="0.5"
+                value="1"
+            /></label>
+            <label
+              >Times a month you do this<input id="times-per-month" type="number" min="0" step="1" value="4"
+            /></label>
+            <label
+              >What an hour costs (optional)<input
+                id="hourly-cost"
+                type="number"
+                min="0"
+                step="1"
+                placeholder="Leave empty to skip"
+            /></label>
+          </div>
+        </div>
+      </section>
+      <section class="tinted">
+        <div class="two-columns">
+          <div>
+            <h2>What it does</h2>
+            <ol>
+              <li>Finds the headings, even under a title or blank lines.</li>
+              <li>Matches columns that mean the same, such as Client and Customer name.</li>
+              <li>Writes every date and amount one way.</li>
+              <li>Gives each name one spelling.</li>
+              <li>
+                Takes out blank lines, total lines and copies. Everything except blank lines is listed under
+                Removed, and you can put it back.
+              </li>
+              <li>Marks anything doubtful for you. It never guesses a missing amount.</li>
+            </ol>
+          </div>
+          <div>
+            <h2>What it can't do yet</h2>
+            <ul>
+              <li>Read PDF invoices, scans or photos.</li>
+              <li>Open old .xls files. Save them as .xlsx first.</li>
+              <li>Convert between currencies. Each one gets its own total.</li>
+              <li>Recognise column names in other languages. You can match those by hand under Columns.</li>
+              <li>Tell which dollar "$" means. It is written as USD.</li>
+            </ul>
+            <p style="margin-top: 14px">
+              Your original files are never changed. Look over the report before you rely on it for tax or
+              payments.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <p>
+        Files are read inside this page and are not uploaded. Closing the page clears them, so download your
+        report first.
+      </p>
+      <p style="margin-top: 8px; font-size: 14px">
+        Excel files are read and written with ExcelJS, an open-source library under the MIT licence.
+      </p>
+    </footer>
+    <script type="module" src="page/main.js"></script>
+  </body>
+</html>
